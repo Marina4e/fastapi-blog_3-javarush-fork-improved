@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FastAPI Blog</title>
+    <link rel="stylesheet" href="/frontend/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Навчальний FastAPI-проєкт</p>
+        <h1>FastAPI Blog</h1>
+      </div>
+      <nav class="header-actions" aria-label="Швидкі посилання">
+        <a href="/docs" target="_blank" rel="noreferrer">Swagger</a>
+        <a href="/health" target="_blank" rel="noreferrer">Health</a>
+        <a href="/ready" target="_blank" rel="noreferrer">Ready</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="panel status-panel" aria-labelledby="status-title">
+        <div>
+          <h2 id="status-title">Стан API</h2>
+          <p id="statusText">Натисни кнопку, щоб перевірити backend.</p>
+        </div>
+        <button id="checkStatusBtn" type="button">Перевірити</button>
+      </section>
+
+      <section class="panel" aria-labelledby="auth-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="auth-title">Авторизація</h2>
+            <p>Навчальний логін: Vitaliy / qwerty</p>
+          </div>
+          <span id="authState" class="badge">Токена немає</span>
+        </div>
+
+        <form id="loginForm" class="form-grid">
+          <label>
+            Username
+            <input id="username" name="username" value="Vitaliy" autocomplete="username" />
+          </label>
+          <label>
+            Password
+            <input id="password" name="password" value="qwerty" type="password" autocomplete="current-password" />
+          </label>
+          <div class="form-actions">
+            <button type="submit">Увійти</button>
+            <button id="meBtn" type="button" class="secondary">Перевірити користувача</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="create-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="create-title">Нова стаття</h2>
+            <p>Назва має бути унікальною та містити щонайменше 10 символів.</p>
+          </div>
+        </div>
+
+        <form id="articleForm" class="article-form">
+          <label>
+            Назва
+            <input id="articleName" name="name" placeholder="Modern FastAPI Lesson" required minlength="10" maxlength="258" />
+          </label>
+          <label>
+            Текст
+            <textarea id="articleBody" name="body" rows="4" placeholder="This is a beginner friendly article."></textarea>
+          </label>
+          <label>
+            User ID
+            <input id="userId" name="user_id" type="number" min="1" value="1" required />
+          </label>
+          <div class="form-actions">
+            <button type="submit">Створити статтю</button>
+            <button id="clearFormBtn" type="button" class="secondary">Очистити</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel articles-panel" aria-labelledby="articles-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="articles-title">Статті</h2>
+            <p>Тут можна отримати список, оновити або видалити статтю.</p>
+          </div>
+          <button id="loadArticlesBtn" type="button">Оновити список</button>
+        </div>
+
+        <div id="articlesList" class="articles-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="result-title">Відповідь сервера</h2>
+            <p>Останній результат запиту до API.</p>
+          </div>
+          <button id="clearResultBtn" type="button" class="secondary">Очистити результат</button>
+        </div>
+        <pre id="resultBox">Поки що запитів не було.</pre>
+      </section>
+    </main>
+
+    <script src="/frontend/app.js"></script>
+  </body>
+</html>
